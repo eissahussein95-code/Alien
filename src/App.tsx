@@ -27,8 +27,9 @@ import FreelancerWalletPage from "@/pages/freelancer/FreelancerWalletPage";
 import FreelancerFavoritesPage from "@/pages/freelancer/FreelancerFavoritesPage";
 import FreelancerDisputesPage from "@/pages/freelancer/FreelancerDisputesPage";
 import FreelancerNotificationsPage from "@/pages/freelancer/FreelancerNotificationsPage";
-import FreelancerSettingsPage from "@/pages/freelancer/FreelancerSettingsPage"; // New import
-import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell, Heart } from 'lucide-react';
+import FreelancerSettingsPage from "@/pages/freelancer/FreelancerSettingsPage";
+import EmployerDashboardPage from "@/pages/employer/EmployerDashboardPage"; // New import
+import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell, Heart, Users, FolderOpen } from 'lucide-react';
 
 
 const queryClient = new QueryClient();
@@ -81,6 +82,54 @@ const freelancerSidebarNavItems = [
   },
 ];
 
+const employerSidebarNavItems = [
+  {
+    title: "Dashboard",
+    href: "/employer/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "My Job Posts",
+    href: "/employer/jobs",
+    icon: Briefcase,
+  },
+  {
+    title: "My Projects",
+    href: "/employer/projects",
+    icon: FolderOpen,
+  },
+  {
+    title: "Find Freelancers",
+    href: "/employer/freelancers",
+    icon: Users,
+  },
+  {
+    title: "Messages",
+    href: "/employer/messages",
+    icon: MessageSquare,
+  },
+  {
+    title: "Wallet",
+    href: "/employer/wallet",
+    icon: Wallet,
+  },
+  {
+    title: "Disputes",
+    href: "/employer/disputes",
+    icon: Gavel,
+  },
+  {
+    title: "Notifications",
+    href: "/employer/notifications",
+    icon: Bell,
+  },
+  {
+    title: "Settings",
+    href: "/employer/settings",
+    icon: Settings,
+  },
+];
+
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -126,7 +175,21 @@ const App = () => (
             <Route path="/freelancer/favorites" element={<FreelancerFavoritesPage />} />
             <Route path="/freelancer/disputes" element={<FreelancerDisputesPage />} />
             <Route path="/freelancer/notifications" element={<FreelancerNotificationsPage />} />
-            <Route path="/freelancer/settings" element={<FreelancerSettingsPage />} /> {/* New route */}
+            <Route path="/freelancer/settings" element={<FreelancerSettingsPage />} />
+          </Route>
+
+          {/* Employer Dashboard routes */}
+          <Route 
+            element={
+              <DashboardLayout 
+                sidebarNavItems={employerSidebarNavItems} 
+                title="Employer Dashboard" 
+                description="Manage your job posts, projects, and hires." 
+              />
+            }
+          >
+            <Route path="/employer/dashboard" element={<EmployerDashboardPage />} />
+            {/* TODO: Add other employer pages here */}
           </Route>
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
