@@ -23,7 +23,7 @@ import FreelancerDashboardPage from "@/pages/freelancer/FreelancerDashboardPage"
 import FreelancerProfilePage from "@/pages/freelancer/FreelancerProfilePage";
 import FreelancerMyServicesPage from "@/pages/freelancer/FreelancerMyServicesPage";
 import FreelancerJobListingsPage from "@/pages/freelancer/FreelancerJobListingsPage";
-// Removed: import FreelancerMessagesPage from "@/pages/freelancer/FreelancerMessagesPage";
+import FreelancerWalletPage from "@/pages/freelancer/FreelancerWalletPage"; // New import
 import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell } from 'lucide-react';
 
 
@@ -119,7 +119,7 @@ const App = () => (
             <Route path="/freelancer/profile" element={<FreelancerProfilePage />} />
             <Route path="/freelancer/services" element={<FreelancerMyServicesPage />} />
             <Route path="/freelancer/jobs" element={<FreelancerJobListingsPage />} />
-            {/* Removed: <Route path="/freelancer/messages" element={<FreelancerMessagesPage />} /> */}
+            <Route path="/freelancer/wallet" element={<FreelancerWalletPage />} /> {/* New route */}
             {/* TODO: Add other freelancer pages here */}
           </Route>
 
