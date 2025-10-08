@@ -25,8 +25,9 @@ import FreelancerMyServicesPage from "@/pages/freelancer/FreelancerMyServicesPag
 import FreelancerJobListingsPage from "@/pages/freelancer/FreelancerJobListingsPage";
 import FreelancerWalletPage from "@/pages/freelancer/FreelancerWalletPage";
 import FreelancerFavoritesPage from "@/pages/freelancer/FreelancerFavoritesPage";
-import FreelancerDisputesPage from "@/pages/freelancer/FreelancerDisputesPage"; // New import
-import FreelancerNotificationsPage from "@/pages/freelancer/FreelancerNotificationsPage"; // New import
+import FreelancerDisputesPage from "@/pages/freelancer/FreelancerDisputesPage";
+import FreelancerNotificationsPage from "@/pages/freelancer/FreelancerNotificationsPage";
+import FreelancerSettingsPage from "@/pages/freelancer/FreelancerSettingsPage"; // New import
 import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell, Heart } from 'lucide-react';
 
 
@@ -123,9 +124,9 @@ const App = () => (
             <Route path="/freelancer/jobs" element={<FreelancerJobListingsPage />} />
             <Route path="/freelancer/wallet" element={<FreelancerWalletPage />} />
             <Route path="/freelancer/favorites" element={<FreelancerFavoritesPage />} />
-            <Route path="/freelancer/disputes" element={<FreelancerDisputesPage />} /> {/* New route */}
-            <Route path="/freelancer/notifications" element={<FreelancerNotificationsPage />} /> {/* New route */}
-            {/* TODO: Add other freelancer pages here */}
+            <Route path="/freelancer/disputes" element={<FreelancerDisputesPage />} />
+            <Route path="/freelancer/notifications" element={<FreelancerNotificationsPage />} />
+            <Route path="/freelancer/settings" element={<FreelancerSettingsPage />} /> {/* New route */}
           </Route>
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
