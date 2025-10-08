@@ -1,14 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Rocket } from 'lucide-react'; // Changed Alien to Rocket
+import { Rocket } from 'lucide-react';
 
 const Header: React.FC = () => {
+  // This is a temporary way to show the dashboard link.
+  // In a real app, this would be based on user authentication status.
+  const isAuthenticated = true; 
+
   return (
     <header className="bg-background border-b border-border px-4 py-3 flex items-center justify-between shadow-sm">
       <div className="flex items-center space-x-4">
         <Link to="/" className="flex items-center space-x-2 text-lg font-bold text-primary-foreground">
-          <Rocket className="h-6 w-6 text-primary" /> {/* Changed Alien to Rocket */}
+          <Rocket className="h-6 w-6 text-primary" />
           <span className="text-foreground">Alien Marketplace</span>
         </Link>
         <nav className="hidden md:flex space-x-4">
@@ -21,12 +25,20 @@ const Header: React.FC = () => {
         </nav>
       </div>
       <div className="flex items-center space-x-2">
-        <Link to="/login">
-          <Button variant="ghost">Login</Button>
-        </Link>
-        <Link to="/register">
-          <Button>Register</Button>
-        </Link>
+        {isAuthenticated ? (
+          <Link to="/freelancer/dashboard">
+            <Button variant="ghost">Dashboard</Button>
+          </Link>
+        ) : (
+          <>
+            <Link to="/login">
+              <Button variant="ghost">Login</Button>
+            </Link>
+            <Link to="/register">
+              <Button>Register</Button>
+            </Link>
+          </>
+        )}
       </div>
       {/* TODO: Add mobile navigation (hamburger menu) */}
     </header>

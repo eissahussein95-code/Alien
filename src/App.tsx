@@ -18,8 +18,61 @@ import PricingPage from "@/pages/public/PricingPage";
 import ContactPage from "@/pages/public/ContactPage";
 import TermsAndConditionsPage from "@/pages/public/TermsAndConditionsPage";
 import PrivacyPolicyPage from "@/pages/public/PrivacyPolicyPage";
+import DashboardLayout from "@/components/DashboardLayout";
+import FreelancerDashboardPage from "@/pages/freelancer/FreelancerDashboardPage";
+import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell } from 'lucide-react';
+
 
 const queryClient = new QueryClient();
+
+const freelancerSidebarNavItems = [
+  {
+    title: "Dashboard",
+    href: "/freelancer/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "My Services",
+    href: "/freelancer/services",
+    icon: Briefcase,
+  },
+  {
+    title: "Profile & Portfolio",
+    href: "/freelancer/profile",
+    icon: Star,
+  },
+  {
+    title: "Wallet",
+    href: "/freelancer/wallet",
+    icon: Wallet,
+  },
+  {
+    title: "Messages",
+    href: "/freelancer/messages",
+    icon: MessageSquare,
+  },
+  {
+    title: "Job Listings",
+    href: "/freelancer/jobs",
+    icon: FileText,
+  },
+  {
+    title: "Disputes",
+    href: "/freelancer/disputes",
+    icon: Gavel,
+  },
+  {
+    title: "Notifications",
+    href: "/freelancer/notifications",
+    icon: Bell,
+  },
+  {
+    title: "Settings",
+    href: "/freelancer/settings",
+    icon: Settings,
+  },
+];
+
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -47,6 +100,20 @@ const App = () => (
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           
+          {/* Freelancer Dashboard routes */}
+          <Route 
+            element={
+              <DashboardLayout 
+                sidebarNavItems={freelancerSidebarNavItems} 
+                title="Freelancer Dashboard" 
+                description="Manage your profile, services, and jobs." 
+              />
+            }
+          >
+            <Route path="/freelancer/dashboard" element={<FreelancerDashboardPage />} />
+            {/* TODO: Add other freelancer pages here */}
+          </Route>
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
