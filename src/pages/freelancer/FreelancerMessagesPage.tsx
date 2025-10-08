@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'; // Added CardDescription
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { MessageSquare, Send } from 'lucide-react';
@@ -21,7 +21,8 @@ const FreelancerMessagesPage: React.FC = () => {
   ];
 
   return (
-    <div className="flex h-[calc(100vh-200px)] space-x-4"> {/* Adjust height as needed */}
+    // Adjust height as needed
+    <div className="flex h-[calc(100vh-200px)] space-x-4">
       {/* Conversations List */}
       <Card className="w-1/3 flex flex-col">
         <CardHeader>
