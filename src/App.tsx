@@ -24,8 +24,10 @@ import FreelancerProfilePage from "@/pages/freelancer/FreelancerProfilePage";
 import FreelancerMyServicesPage from "@/pages/freelancer/FreelancerMyServicesPage";
 import FreelancerJobListingsPage from "@/pages/freelancer/FreelancerJobListingsPage";
 import FreelancerWalletPage from "@/pages/freelancer/FreelancerWalletPage";
-import FreelancerFavoritesPage from "@/pages/freelancer/FreelancerFavoritesPage"; // New import
-import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell, Heart } from 'lucide-react'; // Added Heart icon
+import FreelancerFavoritesPage from "@/pages/freelancer/FreelancerFavoritesPage";
+import FreelancerDisputesPage from "@/pages/freelancer/FreelancerDisputesPage"; // New import
+import FreelancerNotificationsPage from "@/pages/freelancer/FreelancerNotificationsPage"; // New import
+import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell, Heart } from 'lucide-react';
 
 
 const queryClient = new QueryClient();
@@ -51,21 +53,15 @@ const freelancerSidebarNavItems = [
     href: "/freelancer/wallet",
     icon: Wallet,
   },
-  // Removed: Messages link
-  // {
-  //   title: "Messages",
-  //   href: "/freelancer/messages",
-  //   icon: MessageSquare,
-  // },
   {
     title: "Job Listings",
     href: "/freelancer/jobs",
     icon: FileText,
   },
   {
-    title: "Favorites", // New sidebar item
+    title: "Favorites",
     href: "/freelancer/favorites",
-    icon: Heart, // Icon for Favorites
+    icon: Heart,
   },
   {
     title: "Disputes",
@@ -126,7 +122,9 @@ const App = () => (
             <Route path="/freelancer/services" element={<FreelancerMyServicesPage />} />
             <Route path="/freelancer/jobs" element={<FreelancerJobListingsPage />} />
             <Route path="/freelancer/wallet" element={<FreelancerWalletPage />} />
-            <Route path="/freelancer/favorites" element={<FreelancerFavoritesPage />} /> {/* New route */}
+            <Route path="/freelancer/favorites" element={<FreelancerFavoritesPage />} />
+            <Route path="/freelancer/disputes" element={<FreelancerDisputesPage />} /> {/* New route */}
+            <Route path="/freelancer/notifications" element={<FreelancerNotificationsPage />} /> {/* New route */}
             {/* TODO: Add other freelancer pages here */}
           </Route>
 
