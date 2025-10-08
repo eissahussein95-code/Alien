@@ -20,6 +20,8 @@ import TermsAndConditionsPage from "@/pages/public/TermsAndConditionsPage";
 import PrivacyPolicyPage from "@/pages/public/PrivacyPolicyPage";
 import DashboardLayout from "@/components/DashboardLayout";
 import FreelancerDashboardPage from "@/pages/freelancer/FreelancerDashboardPage";
+import FreelancerProfilePage from "@/pages/freelancer/FreelancerProfilePage";
+import FreelancerMyServicesPage from "@/pages/freelancer/FreelancerMyServicesPage"; // New import
 import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell } from 'lucide-react';
 
 
@@ -111,6 +113,8 @@ const App = () => (
             }
           >
             <Route path="/freelancer/dashboard" element={<FreelancerDashboardPage />} />
+            <Route path="/freelancer/profile" element={<FreelancerProfilePage />} />
+            <Route path="/freelancer/services" element={<FreelancerMyServicesPage />} /> {/* New route */}
             {/* TODO: Add other freelancer pages here */}
           </Route>
 
