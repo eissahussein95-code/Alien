@@ -23,8 +23,9 @@ import FreelancerDashboardPage from "@/pages/freelancer/FreelancerDashboardPage"
 import FreelancerProfilePage from "@/pages/freelancer/FreelancerProfilePage";
 import FreelancerMyServicesPage from "@/pages/freelancer/FreelancerMyServicesPage";
 import FreelancerJobListingsPage from "@/pages/freelancer/FreelancerJobListingsPage";
-import FreelancerWalletPage from "@/pages/freelancer/FreelancerWalletPage"; // New import
-import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell } from 'lucide-react';
+import FreelancerWalletPage from "@/pages/freelancer/FreelancerWalletPage";
+import FreelancerFavoritesPage from "@/pages/freelancer/FreelancerFavoritesPage"; // New import
+import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell, Heart } from 'lucide-react'; // Added Heart icon
 
 
 const queryClient = new QueryClient();
@@ -60,6 +61,11 @@ const freelancerSidebarNavItems = [
     title: "Job Listings",
     href: "/freelancer/jobs",
     icon: FileText,
+  },
+  {
+    title: "Favorites", // New sidebar item
+    href: "/freelancer/favorites",
+    icon: Heart, // Icon for Favorites
   },
   {
     title: "Disputes",
@@ -119,7 +125,8 @@ const App = () => (
             <Route path="/freelancer/profile" element={<FreelancerProfilePage />} />
             <Route path="/freelancer/services" element={<FreelancerMyServicesPage />} />
             <Route path="/freelancer/jobs" element={<FreelancerJobListingsPage />} />
-            <Route path="/freelancer/wallet" element={<FreelancerWalletPage />} /> {/* New route */}
+            <Route path="/freelancer/wallet" element={<FreelancerWalletPage />} />
+            <Route path="/freelancer/favorites" element={<FreelancerFavoritesPage />} /> {/* New route */}
             {/* TODO: Add other freelancer pages here */}
           </Route>
 
