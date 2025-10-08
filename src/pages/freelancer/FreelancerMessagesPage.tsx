@@ -21,7 +21,6 @@ const FreelancerMessagesPage: React.FC = () => {
   ];
 
   return (
-    // Adjust height as needed
     <div className="flex h-[calc(100vh-200px)] space-x-4">
       {/* Conversations List */}
       <Card className="w-1/3 flex flex-col">
