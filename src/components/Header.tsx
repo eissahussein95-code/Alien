@@ -6,7 +6,7 @@ import { Rocket } from 'lucide-react';
 const Header: React.FC = () => {
   // This is a temporary way to show the dashboard link.
   // In a real app, this would be based on user authentication status.
-  const isAuthenticated = true; 
+  const isAuthenticated = false; // Changed to false for guest mode
 
   return (
     <header className="bg-background border-b border-border px-4 py-3 flex items-center justify-between shadow-sm">

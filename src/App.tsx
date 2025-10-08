@@ -23,7 +23,7 @@ import FreelancerDashboardPage from "@/pages/freelancer/FreelancerDashboardPage"
 import FreelancerProfilePage from "@/pages/freelancer/FreelancerProfilePage";
 import FreelancerMyServicesPage from "@/pages/freelancer/FreelancerMyServicesPage";
 import FreelancerJobListingsPage from "@/pages/freelancer/FreelancerJobListingsPage";
-import FreelancerMessagesPage from "@/pages/freelancer/FreelancerMessagesPage"; // New import
+// Removed: import FreelancerMessagesPage from "@/pages/freelancer/FreelancerMessagesPage";
 import { LayoutDashboard, Briefcase, Settings, Wallet, MessageSquare, Star, FileText, Gavel, Bell } from 'lucide-react';
 
 
@@ -50,11 +50,12 @@ const freelancerSidebarNavItems = [
     href: "/freelancer/wallet",
     icon: Wallet,
   },
-  {
-    title: "Messages",
-    href: "/freelancer/messages",
-    icon: MessageSquare,
-  },
+  // Removed: Messages link
+  // {
+  //   title: "Messages",
+  //   href: "/freelancer/messages",
+  //   icon: MessageSquare,
+  // },
   {
     title: "Job Listings",
     href: "/freelancer/jobs",
@@ -118,7 +119,7 @@ const App = () => (
             <Route path="/freelancer/profile" element={<FreelancerProfilePage />} />
             <Route path="/freelancer/services" element={<FreelancerMyServicesPage />} />
             <Route path="/freelancer/jobs" element={<FreelancerJobListingsPage />} />
-            <Route path="/freelancer/messages" element={<FreelancerMessagesPage />} /> {/* New route */}
+            {/* Removed: <Route path="/freelancer/messages" element={<FreelancerMessagesPage />} /> */}
             {/* TODO: Add other freelancer pages here */}
           </Route>
 
